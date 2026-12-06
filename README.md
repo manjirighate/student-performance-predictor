@@ -3,6 +3,8 @@
 A small full-stack app that predicts a student's exam score from four details:
 hours studied per week, attendance, previous exam score and tutoring sessions.
 
+![The app showing a predicted score, a Pass stamp and the history table](screenshots/app.png)
+
 ## How it works
 
 1. The React website (frontend) collects the four details in a form.
