@@ -1,0 +1,256 @@
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Lexend:wght@400;500;600&display=swap");
+
+:root {
+  --desk: #dfe6ee;
+  --paper: #ffffff;
+  --ink: #1b2f7a;
+  --rule: #c5d6ee;
+  --pen: #cf2e2e;
+  --pass: #1c7a4a;
+  --text: #26324a;
+  --hand: "Kalam", "Bradley Hand", cursive;
+  --sans: "Lexend", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--sans);
+}
+
+/* The sheet of notebook paper, with a red margin line down the left */
+.page {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 48px 40px 56px 92px;
+  background: var(--paper);
+  box-shadow: 0 14px 34px rgba(27, 47, 122, 0.14);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60px;
+  width: 2px;
+  background: var(--pen);
+  opacity: 0.5;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  margin-top: 48px;
+  font-size: 1.6rem;
+}
+
+.lead {
+  margin: 6px 0 28px;
+}
+
+/* Each question sits on a ruled line, and the answer is "written" in ink */
+form {
+  border-top: 1.5px solid var(--rule);
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0 6px;
+  border-bottom: 1.5px solid var(--rule);
+  cursor: text;
+}
+
+.line input {
+  width: 5.5ch;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 1.6rem/1.1 var(--hand);
+  text-align: right;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.line input::-webkit-inner-spin-button,
+.line input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.line input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 104px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font: 500 1rem/1.2 var(--sans);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #142463;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The teacher's red-pen mark and the rubber stamp */
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.score {
+  padding: 8px 20px 4px;
+  border: 3px solid var(--pen);
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  color: var(--pen);
+  font: 700 2.8rem/1 var(--hand);
+  transform: rotate(-3deg);
+}
+
+.score small {
+  font-size: 1.2rem;
+}
+
+.stamp {
+  padding: 6px 14px;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  animation: thunk 0.28s ease-out;
+}
+
+.pass {
+  color: var(--pass);
+}
+
+.fail {
+  color: var(--pen);
+}
+
+@keyframes thunk {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}
+
+.error {
+  margin: 14px 0 0;
+  color: var(--pen);
+}
+
+.empty {
+  margin: 10px 0 0;
+}
+
+/* The history, ruled like a class register */
+.table-wrap {
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 9px 8px;
+  border-bottom: 1.5px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+th {
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+td.pass,
+td.fail {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .page {
+    margin: 0;
+    padding: 32px 18px 40px 46px;
+  }
+
+  .page::before {
+    left: 30px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
